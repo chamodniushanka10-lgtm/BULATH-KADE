@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>බුලත් කඩේ POS (23.1.21v)</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("bulath_pos_23_1_21v_theme") ||
+          localStorage.getItem("bulath_pos_23_1_20v_theme") ||
+          localStorage.getItem("bulath_pos_23_1_19v_theme") ||
+          localStorage.getItem("bulath_pos_v83_theme");
+        var theme = (saved === "dark" || saved === "light") ? saved : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.style.colorScheme = "light";
+      }
+    })();
+  </script>
+  <style>
+    :root,
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-page: #eef3f7;
+      --bg-glow-1: rgba(5, 150, 105, 0.09);
+      --bg-glow-2: rgba(37, 99, 235, 0.08);
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-muted: #e6ecf2;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --text-soft: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --topbar-grad: linear-gradient(135deg, #ffffff 0%, #f4fbf8 65%, #eff6ff 100%);
+      --title-grad: linear-gradient(135deg, #047857 0%, #1d4ed8 100%);
+      --vita-card-grad: linear-gradient(180deg, #f5fcf9 0%, #ffffff 48%);
+      --vita-btn-grad: linear-gradient(145deg, #ffffff 0%, #f0fdf8 100%);
+      --loose-card-grad: linear-gradient(180deg, #fffcf3 0%, #ffffff 48%);
+      --loose-item-grad: linear-gradient(145deg, #fffdf7 0%, #f8fafc 100%);
+      --fuel-card-grad: linear-gradient(180deg, #f4f8ff 0%, #ffffff 48%);
+      --fuel-block-grad: linear-gradient(160deg, #f8fbff 0%, #f1f5f9 100%);
+      --custom-card-grad: linear-gradient(180deg, #f8f5ff 0%, #ffffff 48%);
+      --custom-btn-grad: linear-gradient(145deg, #ffffff 0%, #f5f3ff 100%);
+      --items-view-grad: linear-gradient(180deg, #f2fcff 0%, #ffffff 48%);
+      --all-items-grad: linear-gradient(180deg, #f5f7ff 0%, #ffffff 48%);
+      --stat-card-grad: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      --total-box-grad: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      --row-hover: #f8fafc;
+      --input-focus-bg: #ffffff;
+      --toast-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --toast-border: rgba(255, 255, 255, 0.14);
+
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --violet: #7c3aed;
+      --violet-dark: #6d28d9;
+      --violet-light: #f5f3ff;
+      --violet-border: #ddd6fe;
+
+      --cyan: #0891b2;
+      --cyan-dark: #0e7490;
+      --cyan-light: #ecfeff;
+      --cyan-border: #a5f3fc;
+
+      --indigo: #4f46e5;
+      --indigo-dark: #4338ca;
+      --indigo-light: #eef2ff;
+      --indigo-border: #c7d2fe;
+
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-light: #fef2f2;
+      --red-border: #fecaca;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0b1120;
+      --bg-glow-1: rgba(16, 185, 129, 0.11);
+      --bg-glow-2: rgba(59, 130, 246, 0.11);
+      --bg-card: #111827;
+      --bg-soft: #172033;
+      --bg-muted: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border-light: #243247;
+      --border-strong: #334155;
+
+      --topbar-grad: linear-gradient(135deg, #111827 0%, #102424 60%, #121e36 100%);
+      --title-grad: linear-gradient(135deg, #34d399 0%, #60a5fa 100%);
+      --vita-card-grad: linear-gradient(180deg, #102221 0%, #111827 52%);
+      --vita-btn-grad: linear-gradient(145deg, #162232 0%, #102925 100%);
+      --loose-card-grad: linear-gradient(180deg, #241d11 0%, #111827 52%);
+      --loose-item-grad: linear-gradient(145deg, #1c1b18 0%, #172033 100%);
+      --fuel-card-grad: linear-gradient(180deg, #111e33 0%, #111827 52%);
+      --fuel-block-grad: linear-gradient(160deg, #142238 0%, #172033 100%);
+      --custom-card-grad: linear-gradient(180deg, #1c1630 0%, #111827 52%);
+      --custom-btn-grad: linear-gradient(145deg, #191d30 0%, #201936 100%);
+      --items-view-grad: linear-gradient(180deg, #0f232b 0%, #111827 52%);
+      --all-items-grad: linear-gradient(180deg, #151933 0%, #111827 52%);
+      --stat-card-grad: linear-gradient(145deg, #151f32 0%, #172033 100%);
+      --total-box-grad: linear-gradient(135deg, #0c2922 0%, #10352b 100%);
+      --row-hover: #1a253a;
+      --input-focus-bg: #131d2e;
+      --toast-grad: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --toast-border: rgba(148, 163, 184, 0.25);
+
+      --emerald: #10b981;
+      --emerald-dark: #34d399;
+      --emerald-light: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.34);
+
+      --amber: #f59e0b;
+      --amber-dark: #fbbf24;
+      --amber-light: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.34);
+
+      --blue: #3b82f6;
+      --blue-dark: #60a5fa;
+      --blue-light: rgba(59, 130, 246, 0.15);
+      --blue-border: rgba(96, 165, 250, 0.34);
+
+      --violet: #8b5cf6;
+      --violet-dark: #a78bfa;
+      --violet-light: rgba(139, 92, 246, 0.15);
+      --violet-border: rgba(167, 139, 250, 0.34);
+
+      --cyan: #06b6d4;
+      --cyan-dark: #22d3ee;
+      --cyan-light: rgba(6, 182, 212, 0.15);
+      --cyan-border: rgba(34, 211, 238, 0.34);
+
+      --indigo: #6366f1;
+      --indigo-dark: #818cf8;
+      --indigo-light: rgba(99, 102, 241, 0.16);
+      --indigo-border: rgba(129, 140, 248, 0.35);
+
+      --red: #ef4444;
+      --red-dark: #f87171;
+      --red-light: rgba(239, 68, 68, 0.16);
+      --red-border: rgba(248, 113, 113, 0.35);
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+
+    :root {
+      --radius-sm: 9px;
+      --radius-md: 13px;
+      --radius-lg: 18px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes panelReveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes billPopIn {
+      0% { opacity: 0; transform: translateX(10px) scale(0.97); background: var(--emerald-light); }
+      100% { opacity: 1; transform: translateX(0) scale(1); background: var(--bg-card); }
+    }
+    @keyframes totalPulse { 0% { transform: scale(1); } 40% { transform: scale(1.045); } 100% { transform: scale(1); } }
+    @keyframes twoTPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); } 50% { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); } }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: rgba(5, 150, 105, 0.16); }
+
+    html, body {
+      background:
+        radial-gradient(circle at 8% 0%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 92% 6%, var(--bg-glow-2), transparent 40%),
+        var(--bg-page);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Sinhala", sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; touch-action: manipulation; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover { box-shadow: var(--shadow-sm); }
+    button:active { transform: scale(0.965); }
+
+    .app-shell { max-width: 1280px; margin: 0 auto; padding: 12px 14px 52px; }
+
+    .topbar {
+      background: var(--topbar-grad);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 13px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brand-block { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-title { font-size: 20px; font-weight: 900; background: var(--title-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .version-badge { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #fff; font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; }
+    .brand-sub { width: 100%; font-size: 12.5px; color: var(--text-soft); }
+    .top-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .clock-pill, .today-pill, .sync-pill { border-radius: var(--radius-sm); padding: 6px 12px; font-size: 12.5px; font-weight: 800; border: 1px solid var(--border-light); background: var(--bg-card); }
+    .today-pill { background: var(--emerald-light); border-color: var(--emerald-border); color: var(--emerald-dark); }
+    .sync-pill { background: var(--blue-light); border-color: var(--blue-border); color: var(--blue-dark); }
+    .sync-pill.offline { background: var(--amber-light); border-color: var(--amber-border); color: var(--amber-dark); }
+
+    .price-edit-toggle-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-light);
+      color: var(--amber-dark);
+    }
+    .price-edit-toggle-btn.active {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #fff;
+      border-color: #b45309;
+    }
+
+    .theme-switch-btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
+    .theme-track { width: 34px; height: 18px; border-radius: 999px; background: var(--bg-muted); border: 1px solid var(--border-strong); position: relative; display: inline-flex; align-items: center; padding: 2px; }
+    :root[data-theme="dark"] .theme-track { background: #2563eb; border-color: #3b82f6; }
+    .theme-knob { width: 12px; height: 12px; border-radius: 50%; background: var(--text-main); transition: transform 0.24s var(--ease-spring); }
+    :root[data-theme="dark"] .theme-knob { transform: translateX(16px); background: #fff; }
+
+    .tab-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+    .tab-btn { flex: 0 0 auto; padding: 10px 15px; font-size: 13.5px; font-weight: 800; color: var(--text-muted); border: 1px solid var(--border-light); border-radius: var(--radius-md); white-space: nowrap; }
+    .tab-btn.active { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #fff; border-color: #047857; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: panelReveal 0.25s var(--ease-spring) both; }
+
+    .pos-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 920px) { .pos-grid { grid-template-columns: 1fr; } }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-sm); margin-bottom: 14px; }
+    .card-vita { border-top: 3px solid var(--emerald); background: var(--vita-card-grad); }
+    .card-loose { border-top: 3px solid var(--amber); background: var(--loose-card-grad); }
+    .card-fuel { border-top: 3px solid var(--blue); background: var(--fuel-card-grad); }
+    .card-custom { border-top: 3px solid var(--violet); background: var(--custom-card-grad); }
+    .card-items-view { border-top: 3px solid var(--cyan); background: var(--items-view-grad); }
+    .card-all-items { border-top: 3px solid var(--indigo); background: var(--all-items-grad); }
+    .card-bill { border-top: 3px solid var(--emerald-dark); }
+
+    .card-header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--bg-muted); }
+    .card-title { font-size: 16px; font-weight: 800; }
+    .card-hint { font-size: 12px; color: var(--text-soft); }
+
+    .quick-search-wrap { position: relative; }
+    .quick-search-results { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-md); z-index: 50; max-height: 260px; overflow-y: auto; display: none; }
+    .quick-search-results.open { display: block; }
+    .quick-search-item { width: 100%; border: none; border-bottom: 1px solid var(--border-light); border-radius: 0; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+
+    .category-subbox { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-strong); }
+    .category-sublabel { font-size: 12px; font-weight: 800; color: var(--text-soft); margin-bottom: 6px; }
+    .category-extra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .category-extra-btn { padding: 10px; border-radius: var(--radius-md); border: 1px solid var(--violet-border); background: var(--violet-light); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+    .vita-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .vita-btn { text-align: center; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--emerald-border); background: var(--vita-btn-grad); display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .vita-name { font-size: 15px; font-weight: 800; }
+    .vita-price { font-size: 12.5px; font-weight: 800; color: var(--emerald-dark); }
+
+    .custom-item-btn { text-align: center; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--violet-border); background: var(--custom-btn-grad); display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .custom-item-price { font-size: 12.5px; font-weight: 800; color: var(--violet-dark); }
+
+    /* Inline price edit pills inside POS buttons */
+    .inline-edit-chip {
+      margin-top: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 999px;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-light);
+      color: var(--amber-dark);
+      display: none;
+    }
+    body.price-edit-mode .inline-edit-chip { display: inline-block; }
+
+    .loose-unit-edit {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber-dark);
+    }
+    body.price-edit-mode .loose-unit-edit { display: flex; }
+    .loose-unit-edit input {
+      width: 82px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--amber);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .fuel-rate-edit {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+    body.price-edit-mode .fuel-rate-edit { display: flex; }
+    .fuel-rate-edit input {
+      width: 90px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--blue);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .loose-item { border: 1px solid var(--amber-border); background: var(--loose-item-grad); border-radius: var(--radius-md); padding: 12px; margin-bottom: 10px; }
+    .loose-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .loose-label { font-weight: 800; font-size: 14.5px; }
+    .loose-subtotal { font-weight: 800; font-size: 14px; color: var(--amber-dark); background: var(--amber-light); border: 1px solid var(--amber-border); padding: 2px 9px; border-radius: 999px; }
+    .dual-input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 560px) { .dual-input-grid { grid-template-columns: 1fr; } }
+    .mini-field-label { display: block; font-size: 11.5px; font-weight: 800; color: var(--text-soft); margin-bottom: 4px; }
+    .input-control { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-card); font-size: 14px; font-weight: 600; }
+    .qty-preset-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+    .dunkola-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .quick-add-btn { padding: 9px 6px; font-size: 13px; font-weight: 800; background: var(--bg-card); border: 1px solid var(--amber-border); color: var(--amber-dark); }
+
+    .fuel-block { border: 1px solid var(--blue-border); border-radius: var(--radius-md); padding: 12px; margin-bottom: 12px; background: var(--fuel-block-grad); }
+    .fuel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .fuel-title { font-size: 15px; font-weight: 900; color: var(--blue-dark); }
+    .two-t-toggle-btn { padding: 5px 13px; font-size: 13px; font-weight: 800; border-radius: 999px; }
+    .two-t-toggle-btn.active { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #fff; animation: twoTPulse 1.6s infinite; }
+    .fuel-measures { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .measure-btn { padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--blue-border); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .measure-name { font-size: 13.5px; font-weight: 800; }
+    .measure-price { font-size: 11.5px; font-weight: 800; color: var(--blue-dark); }
+    .custom-liter-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--blue-border); }
+    .custom-liter-controls { display: flex; align-items: center; gap: 8px; }
+    .custom-liter-input { width: 112px; padding: 8px 10px; font-size: 14px; font-weight: 800; }
+
+    .bill-sticky { position: sticky; top: 12px; }
+    .bill-items-list { max-height: 320px; overflow-y: auto; margin-bottom: 12px; border: 1px solid var(--border-light); border-radius: var(--radius-sm); background: var(--bg-soft); }
+    .bill-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border-bottom: 1px solid var(--border-light); background: var(--bg-card); animation: billPopIn 0.25s var(--ease-spring) both; }
+    .bill-row-info { flex: 1 1 auto; min-width: 0; }
+    .bill-row-title { font-size: 13.5px; font-weight: 700; }
+    .bill-row-meta { font-size: 11.5px; color: var(--text-soft); }
+    .bill-row-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .qty-btn { width: 26px; height: 26px; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+    .del-btn { padding: 4px 8px; font-size: 12px; font-weight: 700; color: var(--red-dark); background: var(--red-light); border-color: var(--red-border); }
+    .bill-total-box { background: var(--total-box-grad); border: 1px solid var(--emerald-border); border-radius: var(--radius-md); padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .bill-total-box.pulse { animation: totalPulse 0.32s var(--ease-spring); }
+    .bill-total-label, .bill-total-val { font-weight: 900; color: var(--emerald-dark); }
+    .bill-total-val { font-size: 20px; }
+
+    .cash-change-panel { background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 10px; }
+    .cash-change-panel.hidden { display: none; }
+    .cash-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .cash-input { width: 155px; padding: 8px 10px; font-size: 15px; font-weight: 800; text-align: right; }
+    .quick-cash-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 8px; }
+    .quick-cash-btn { padding: 6px 4px; font-size: 11.5px; font-weight: 800; }
+    .balance-box { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--blue-light); border: 1px solid var(--blue-border); color: var(--blue-dark); font-weight: 800; font-size: 14px; }
+    .balance-box.short { background: var(--red-light); border-color: var(--red-border); color: var(--red-dark); }
+
+    .pay-mode-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .pay-mode-btn { padding: 9px; font-size: 13.5px; font-weight: 800; }
+    .pay-mode-btn.active-cash { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #fff; border-color: #047857; }
+    .pay-mode-btn.active-credit { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #fff; border-color: #b45309; }
+    .credit-box { background: var(--amber-light); border: 1px solid var(--amber-border); border-radius: var(--radius-sm); padding: 10px; margin-bottom: 10px; display: none; }
+    .credit-box.show { display: block; }
+
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-primary { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #fff; border-color: #047857; padding: 11px 14px; font-size: 14px; font-weight: 800; }
+    .btn-secondary { background: var(--bg-soft); padding: 11px 14px; font-size: 13.5px; font-weight: 700; }
+    .btn-danger { background: var(--red-light); color: var(--red-dark); border-color: var(--red-border); padding: 9px 12px; font-size: 13px; font-weight: 700; }
+
+    .settings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+    .section-toggle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .section-toggle-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-light); background: var(--bg-soft); border-radius: var(--radius-md); font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .section-toggle-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--emerald); }
+
+    .summary-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px; background: var(--stat-card-grad); }
+    .stat-label { font-size: 12px; font-weight: 700; color: var(--text-soft); margin-bottom: 4px; }
+    .stat-value { font-size: 18px; font-weight: 900; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; padding: 10px 12px; background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+    .filter-bar .input-control { width: auto; min-width: 145px; padding: 7px 10px; font-size: 13px; }
+    .credit-summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .credit-customer-card { border: 1px solid var(--amber-border); background: var(--amber-light); border-radius: var(--radius-md); padding: 11px 12px; text-align: left; width: 100%; }
+    .ledger-panel { border: 1px solid var(--border-strong); background: var(--bg-soft); border-radius: var(--radius-md); padding: 12px; margin-bottom: 14px; }
+    .backup-notice { border: 1px solid var(--amber-border); background: var(--amber-light); color: var(--amber-dark); border-radius: var(--radius-md); padding: 10px 12px; font-size: 13px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--bg-card); }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+    th { background: var(--bg-soft); font-weight: 800; color: var(--text-muted); }
+    tr.void-row { opacity: 0.62; }
+    .badge-cash { background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border); padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .badge-credit { background: var(--amber-light); color: var(--amber-dark); border: 1px solid var(--amber-border); padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .badge-void { background: var(--red-light); color: var(--red-dark); border: 1px solid var(--red-border); padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .badge-cat { background: var(--cyan-light); color: var(--cyan-dark); border: 1px solid var(--cyan-border); padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .badge-group { background: var(--indigo-light); color: var(--indigo-dark); border: 1px solid var(--indigo-border); padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .empty-msg { padding: 20px; text-align: center; color: var(--text-soft); font-size: 13.5px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9500; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 430px; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 16px; max-height: 90vh; overflow-y: auto; }
+    .receipt-box { border: 1px dashed var(--border-strong); border-radius: var(--radius-md); padding: 14px; background: var(--bg-soft); margin-bottom: 12px; font-size: 13px; }
+    .receipt-head, .receipt-foot { text-align: center; border-bottom: 1px dashed var(--border-strong); padding-bottom: 8px; margin-bottom: 10px; }
+    .receipt-foot { border-bottom: none; border-top: 1px dashed var(--border-strong); margin-top: 10px; padding-top: 8px; font-size: 11.5px; color: var(--text-soft); }
+    .receipt-line { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .receipt-total { border-top: 1px dashed var(--border-strong); margin-top: 8px; padding-top: 8px; font-size: 15px; font-weight: 900; }
+
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(24px); background: var(--toast-grad); color: #f8fafc; border: 1px solid var(--toast-border); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.28s var(--ease-spring); z-index: 9999; max-width: 92vw; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      @page { margin: 6mm; }
+      .app-shell, .toast, #partialPayModal, #priceEditModal { display: none !important; }
+      #receiptModal.open { display: block !important; position: static !important; background: #fff !important; padding: 0 !important; }
+      .modal-card { box-shadow: none !important; border: none !important; max-width: 80mm !important; width: 100% !important; padding: 0 !important; background: #fff !important; color: #000 !important; }
+      .receipt-box { border: none !important; background: #fff !important; color: #000 !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="brand-title" id="headerShopName">බුලත් කඩේ POS</span>
+        <span class="version-badge">23.1.21v</span>
+        <div class="brand-sub" id="headerShopSub">විට · බුලත් · පුවක් · දුංකොළ · හුණු · පෙට්‍රල් 92 (2T) · ඔටෝ ඩීසල් · ලාම්පුතෙල්</div>
+      </div>
+      <div class="top-stats">
+        <div class="clock-pill" id="liveClock">--:--:--</div>
+        <div class="today-pill" id="topTodayIncome">අද මුදල්: රු. 0.00</div>
+        <div class="sync-pill offline" id="cloudSyncStatusPill">Sheet: Offline</div>
+        <button type="button" class="price-edit-toggle-btn" id="priceEditModeBtn" aria-pressed="false">✎ මිල වෙනස් කරන්න</button>
+        <button type="button" class="theme-switch-btn" id="themeSwitchBtn" role="switch" aria-checked="false">
+          <span id="themeSwitchLabel">Light Mode</span>
+          <span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tab-bar" id="mainTabBar">
+      <button type="button" class="tab-btn active" data-tab="pos">POS</button>
+      <button type="button" class="tab-btn" data-tab="all-items">සියලු අයිතම</button>
+      <button type="button" class="tab-btn" data-tab="current-items">වත්මන් අයිතම</button>
+      <button type="button" class="tab-btn" data-tab="add-item">+ අලුත් අයිතම</button>
+      <button type="button" class="tab-btn" data-tab="current-bill">වත්මන් බිල</button>
+      <button type="button" class="tab-btn" data-tab="today-income">අද දවසේ ආදායම</button>
+      <button type="button" class="tab-btn" data-tab="prices">මිල ගණන් / සැකසුම්</button>
+      <button type="button" class="tab-btn" data-tab="history">බිල් ඉතිහාසය / ණය</button>
+      <button type="button" class="tab-btn" data-tab="reports">වාර්තා</button>
+    </nav>
+
+    <!-- TAB 1: POS -->
+    <section class="tab-panel active" id="tab-pos">
+      <div class="pos-grid">
+        <div>
+          <div class="card" style="margin-bottom: 12px; padding: 10px 12px;">
+            <div class="quick-search-wrap">
+              <input type="search" class="input-control" id="posQuickSearchInput" placeholder="ඉක්මන් Item Search — අයිතමය ටයිප් කර click කරන්න..." autocomplete="off" />
+              <div class="quick-search-results" id="posQuickSearchResults"></div>
+            </div>
+          </div>
+
+          <div class="card card-vita" id="posSectionVita">
+            <div class="card-header"><span class="card-title">විට වර්ග</span><span class="card-hint">මිල වෙනස් කරන්න ON කර click කරන්න</span></div>
+            <div class="vita-grid" id="vitaGrid"></div>
+            <div class="category-subbox" id="vitaCustomBox" style="display:none;">
+              <div class="category-sublabel">අලුතින් එක් කළ විට අයිතම</div>
+              <div class="category-extra-grid" id="vitaCustomItemsGrid"></div>
+            </div>
+          </div>
+
+          <div class="card card-custom" id="customItemsCard" style="display: none;">
+            <div class="card-header"><span class="card-title">අලුතින් එක් කළ අයිතම</span><span class="card-hint">වෙනත් Category</span></div>
+            <div class="vita-grid" id="customItemsGrid"></div>
+          </div>
+
+          <div class="card card-loose" id="posSectionLoose">
+            <div class="card-header"><span class="card-title">බුලත් · පුවක් · දුංකොළ · හුණු</span><span class="card-hint">බුලත් සහ පුවක් වෙනම</span></div>
+
+            <div class="loose-item" id="looseRowBulath">
+              <div class="loose-top"><span class="loose-label" id="bulathQtyLabel">බුලත්</span><span class="loose-subtotal" id="bulathPreview">රු. 0.00</span></div>
+              <div class="loose-unit-edit">
+                <span>1 කොළය මිල:</span>
+                <input type="number" min="0" step="0.5" id="inlinePriceBulath" />
+                <button type="button" class="btn-secondary" style="padding:4px 8px;font-size:11.5px;" data-save-inline="bulath">Save</button>
+              </div>
+              <div class="qty-preset-row">
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="5">5</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="10">10</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="15">15</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="20">20</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="25">25</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="30">30</button>
+              </div>
+              <div class="dual-input-grid">
+                <div><label class="mini-field-label" for="bulathAmountInput">මුදල (රු.) → Qty ඔටෝ</label><input type="number" min="0" step="1" class="input-control" id="bulathAmountInput" placeholder="උදා: 100" /></div>
+                <div><label class="mini-field-label" for="bulathQtyInput">ප්‍රමාණය (කොළ / Qty)</label><input type="number" min="0" step="0.1" class="input-control" id="bulathQtyInput" placeholder="කොළ ගණන" /></div>
+              </div>
+            </div>
+
+            <div class="loose-item" id="looseRowPuwak">
+              <div class="loose-top"><span class="loose-label" id="puwakQtyLabel">පුවක්</span><span class="loose-subtotal" id="puwakPreview">රු. 0.00</span></div>
+              <div class="loose-unit-edit">
+                <span>1 කෑල්ල මිල:</span>
+                <input type="number" min="0" step="0.5" id="inlinePricePuwak" />
+                <button type="button" class="btn-secondary" style="padding:4px 8px;font-size:11.5px;" data-save-inline="puwak">Save</button>
+              </div>
+              <div class="qty-preset-row">
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="5">5</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="10">10</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="15">15</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="20">20</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="25">25</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="30">30</button>
+              </div>
+              <div class="dual-input-grid">
+                <div><label class="mini-field-label" for="puwakAmountInput">මුදල (රු.) → Qty ඔටෝ</label><input type="number" min="0" step="1" class="input-control" id="puwakAmountInput" placeholder="උදා: 50" /></div>
+                <div><label class="mini-field-label" for="puwakQtyInput">ප්‍රමාණය (කෑලි / Qty)</label><input type="number" min="0" step="0.1" class="input-control" id="puwakQtyInput" placeholder="කෑලි ගණන" /></div>
+              </div>
+            </div>
+
+            <div class="loose-item" id="looseRowDunkola">
+              <div class="loose-top"><span class="loose-label">දුංකොළ</span><span class="loose-subtotal" id="dunkolaPreview">රු. 0.00</span></div>
+              <div class="loose-unit-edit">
+                <span>1 කෑල්ල:</span><input type="number" min="0" step="0.5" id="inlinePriceDunkola" />
+                <span>250 මිල:</span><input type="number" min="0" step="1" id="inlinePriceDunkola250" />
+                <button type="button" class="btn-secondary" style="padding:4px 8px;font-size:11.5px;" data-save-inline="dunkola">Save</button>
+              </div>
+              <div class="dunkola-btns">
+                <button type="button" class="quick-add-btn" id="dunkola250Btn">දුංකොළ 250</button>
+                <button type="button" class="quick-add-btn" id="dunkola50Btn">50 කෑලි</button>
+                <button type="button" class="quick-add-btn" id="dunkola100Btn">100 කෑලි</button>
+              </div>
+              <input type="number" min="0" step="1" class="input-control" id="dunkolaQtyInput" placeholder="දුංකොළ ගණන" />
+            </div>
+
+            <div class="loose-item" id="looseRowHunu" style="margin-bottom: 0;">
+              <div class="loose-top"><span class="loose-label">හුණු</span><span class="loose-subtotal" id="hunuPreview">රු. 0.00</span></div>
+              <div class="loose-unit-edit">
+                <span>1 ඒකකය මිල:</span><input type="number" min="0" step="1" id="inlinePriceHunu" />
+                <button type="button" class="btn-secondary" style="padding:4px 8px;font-size:11.5px;" data-save-inline="hunu">Save</button>
+              </div>
+              <input type="number" min="0" step="1" class="input-control" id="hunuQtyInput" placeholder="හුණු ගණන ටයිප් කරන්න" />
+            </div>
+
+            <div class="category-subbox" id="looseCustomBox" style="display:none;">
+              <div class="category-sublabel">අලුතින් එක් කළ බුලත්·පුවක්·දුංකොළ·හුණු අයිතම</div>
+              <div class="category-extra-grid" id="looseCustomItemsGrid"></div>
+            </div>
+          </div>
+
+          <div class="card card-fuel" id="posSectionFuel">
+            <div class="card-header"><span class="card-title">ඉන්ධන (පෙට්‍රල් 92 · ඔටෝ ඩීසල් · ලාම්පුතෙල්)</span></div>
+
+            <div class="fuel-block" id="fuelBlockPetrol92">
+              <div class="fuel-header">
+                <span class="fuel-title">පෙට්‍රල් 92</span>
+                <button type="button" class="two-t-toggle-btn" id="petrol92TwoTBtn" aria-pressed="false">2T</button>
+              </div>
+              <div class="fuel-rate-edit">
+                <span>92 (1L):</span><input type="number" min="0" step="1" id="inlinePricePetrol92" />
+                <span>2T (1L):</span><input type="number" min="0" step="1" id="inlinePriceTwoT" />
+                <button type="button" class="btn-secondary" style="padding:4px 8px;font-size:11.5px;" data-save-inline="petrol92">Save</button>
+              </div>
+              <div class="fuel-measures" id="petrol92Measures"></div>
+              <div class="custom-liter-box">
+                <span class="custom-liter-label">අවශ්‍ය ලීටර් ගණන:</span>
+                <div class="custom-liter-controls"><input type="number" min="0" step="0.1" class="input-control custom-liter-input" id="petrol92CustomLitersInput" placeholder="ලීටර්" /></div>
+              </div>
+            </div>
+
+            <div class="fuel-block" id="fuelBlockDiesel">
+              <div class="fuel-header"><span class="fuel-title">ඔටෝ ඩීසල්</span></div>
+              <div class="fuel-rate-edit">
+                <span>ඩීසල් (1L):</span><input type="number" min="0" step="1" id="inlinePriceDiesel" />
+                <button type="button" class="btn-secondary" style="padding:4px 8px;font-size:11.5px;" data-save-inline="diesel">Save</button>
+              </div>
+              <div class="fuel-measures" id="dieselMeasures"></div>
+              <div class="custom-liter-box">
+                <span class="custom-liter-label">අවශ්‍ය ලීටර් ගණන:</span>
+                <div class="custom-liter-controls"><input type="number" min="0" step="0.1" class="input-control custom-liter-input" id="dieselCustomLitersInput" placeholder="ලීටර්" /></div>
+              </div>
+            </div>
+
+            <div class="fuel-block" id="fuelBlockKerosene" style="margin-bottom: 0;">
+              <div class="fuel-header"><span class="fuel-title">ලාම්පුතෙල්</span></div>
+              <div class="fuel-rate-edit">
+                <span>ලාම්පුතෙල් (1L):</span><input type="number" min="0" step="1" id="inlinePriceKerosene" />
+                <button type="button" class="btn-secondary" style="padding:4px 8px;font-size:11.5px;" data-save-inline="kerosene">Save</button>
+              </div>
+              <div class="fuel-measures" id="keroseneMeasures"></div>
+              <div class="custom-liter-box">
+                <span class="custom-liter-label">අවශ්‍ය ලීටර් ගණන:</span>
+                <div class="custom-liter-controls"><input type="number" min="0" step="0.1" class="input-control custom-liter-input" id="keroseneCustomLitersInput" placeholder="ලීටර්" /></div>
+              </div>
+            </div>
+
+            <div class="category-subbox" id="fuelCustomBox" style="display:none;">
+              <div class="category-sublabel">අලුතින් එක් කළ ඉන්ධන අයිතම</div>
+              <div class="category-extra-grid" id="fuelCustomItemsGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bill-sticky">
+          <div class="card card-bill" id="billCardContainer">
+            <div class="card-header"><span class="card-title" id="billPanelTitle">වත්මන් බිල</span><button type="button" class="btn-danger" id="clearBillBtn">හිස් කරන්න</button></div>
+            <div class="bill-items-list" id="billItemsContainer"><div class="empty-msg">බිලේ දැනට අයිතම නැත</div></div>
+            <div class="bill-total-box" id="billTotalBox"><span class="bill-total-label">මුළු එකතුව (රු. 10 වටය)</span><span class="bill-total-val" id="billGrandTotal">රු. 0.00</span></div>
+            <div class="cash-change-panel" id="cashChangePanel">
+              <div class="cash-row-top"><label for="cashGivenInput">දුන් මුදල (රු.)</label><input type="number" min="0" step="1" class="input-control cash-input" id="cashGivenInput" placeholder="0.00" /></div>
+              <div class="quick-cash-row">
+                <button type="button" class="quick-cash-btn" data-quick-cash="exact">Exact</button>
+                <button type="button" class="quick-cash-btn" data-quick-cash="100">+100</button>
+                <button type="button" class="quick-cash-btn" data-quick-cash="500">+500</button>
+                <button type="button" class="quick-cash-btn" data-quick-cash="1000">+1000</button>
+                <button type="button" class="quick-cash-btn" data-quick-cash="5000">+5000</button>
+              </div>
+              <div class="balance-box" id="balanceDisplayBox"><span>ඉතිරි මුදල</span><span id="balanceAmountVal">රු. 0.00</span></div>
+            </div>
+            <div class="pay-mode-group">
+              <button type="button" class="pay-mode-btn active-cash" id="modeCashBtn" data-pay-mode="cash">මුදලට (Cash)</button>
+              <button type="button" class="pay-mode-btn" id="modeCreditBtn" data-pay-mode="credit">ණයට (Credit)</button>
+            </div>
+            <div class="credit-box" id="creditDetailsBox">
+              <div class="field-group" style="margin-bottom:8px;"><label class="field-label" for="creditCustomerInput">පාරිභෝගික නම *</label><input type="text" class="input-control" id="creditCustomerInput" placeholder="උදා: සුනිල් මහතා" /></div>
+              <div class="field-group"><label class="field-label" for="creditPhoneInput">දුරකථන අංකය</label><input type="text" class="input-control" id="creditPhoneInput" placeholder="07X XXX XXXX" /></div>
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn-primary" id="completeBillBtn">බිල තහවුරු කරන්න</button>
+              <button type="button" class="btn-secondary" id="openTodayTabQuickBtn">අද ආදායම</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALL ITEMS -->
+    <section class="tab-panel" id="tab-all-items">
+      <div class="card card-all-items">
+        <div class="card-header">
+          <span class="card-title">සියලු අයිතම වර්ග සහ මිල ගණන්</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="search" class="input-control" id="allItemsSearchInput" placeholder="search..." style="width:180px;padding:7px 11px;font-size:13px;" />
+            <select class="input-control" id="allItemsFilterSelect" style="width:auto;padding:7px 11px;font-size:13px;">
+              <option value="all">සියලු කාණ්ඩ</option>
+              <option value="විට">විට වර්ග</option>
+              <option value="බුලත්·පුවක්·දුංකොළ·හුණු">බුලත්·පුවක්·දුංකොළ·හුණු</option>
+              <option value="ඉන්ධන">ඉන්ධන</option>
+              <option value="අලුත් අයිතම">අලුතින් එක් කළ අයිතම</option>
+            </select>
+            <button type="button" class="btn-secondary" id="restoreHiddenItemsBtn" style="padding:7px 11px;font-size:12.5px;">Restore</button>
+            <button type="button" class="btn-secondary" data-jump-tab="pos">← POS</button>
+          </div>
+        </div>
+        <div class="summary-cards">
+          <div class="stat-box"><div class="stat-label">මුළු අයිතම</div><div class="stat-value" id="allItemsCountVal">0</div></div>
+          <div class="stat-box"><div class="stat-label">විට වර්ග</div><div class="stat-value" id="allItemsVitaCountVal">0</div></div>
+          <div class="stat-box"><div class="stat-label">අලුත් අයිතම</div><div class="stat-value" id="allItemsCustomCountVal" style="color:var(--violet-dark);">0</div></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>කාණ්ඩය</th><th>අයිතමය</th><th>මිල</th><th>ක්‍රියා</th></tr></thead><tbody id="allItemsCatalogBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CURRENT ITEMS -->
+    <section class="tab-panel" id="tab-current-items">
+      <div class="card card-items-view">
+        <div class="card-header"><span class="card-title">වත්මන් අයිතම</span><div style="display:flex;gap:8px;"><button type="button" class="btn-danger" id="clearBillFromItemsTabBtn">හිස් කරන්න</button><button type="button" class="btn-secondary" data-jump-tab="pos">← POS</button></div></div>
+        <div class="summary-cards">
+          <div class="stat-box"><div class="stat-label">වර්ග ගණන</div><div class="stat-value" id="currentItemsCountVal">0</div></div>
+          <div class="stat-box"><div class="stat-label">එකතුව</div><div class="stat-value" id="currentItemsTotalVal" style="color:var(--cyan-dark);">රු. 0.00</div></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>අයිතමය</th><th>කාණ්ඩය</th><th>ප්‍රමාණය</th><th>ඒකක මිල</th><th>එකතුව</th><th>ක්‍රියා</th></tr></thead><tbody id="currentItemsTableBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADD ITEM -->
+    <section class="tab-panel" id="tab-add-item">
+      <div class="card card-custom">
+        <div class="card-header"><span class="card-title" id="customItemFormTitle">අලුත් අයිතමයක් එක් කරන්න</span></div>
+        <div class="section-toggle-grid" style="margin-bottom:12px;">
+          <label class="section-toggle-item" for="toggleShowCustomPrice"><span>අලුත් අයිතම මිල පෙන්වන්න</span><input type="checkbox" id="toggleShowCustomPrice" /></label>
+        </div>
+        <div class="settings-grid">
+          <div class="field-group"><label class="field-label" for="newItemNameInput">නම *</label><input type="text" class="input-control" id="newItemNameInput" /></div>
+          <div class="field-group"><label class="field-label" for="newItemPriceInput">මිල (රු.) *</label><input type="number" min="0" step="0.5" class="input-control" id="newItemPriceInput" /></div>
+          <div class="field-group">
+            <label class="field-label" for="newItemCategorySelect">කාණ්ඩය</label>
+            <select class="input-control" id="newItemCategorySelect">
+              <option value="වෙනත්">වෙනත් (POS අලුත් අයිතම)</option>
+              <option value="විට">විට වර්ග</option>
+              <option value="බුලත්·පුවක්·දුංකොළ·හුණු">බුලත්·පුවක්·දුංකොළ·හුණු</option>
+              <option value="ඉන්ධන">ඉන්ධන</option>
+            </select>
+          </div>
+        </div>
+        <div class="action-row" style="max-width:440px;margin-bottom:18px;">
+          <button type="button" class="btn-primary" id="addCustomItemBtn">+ එකතු කරන්න</button>
+          <button type="button" class="btn-secondary" id="cancelEditCustomItemBtn" style="display:none;">Cancel</button>
+          <button type="button" class="btn-secondary" data-jump-tab="pos">← POS</button>
+        </div>
+        <div class="card-header"><span class="card-title" style="font-size:14.5px;">එක් කළ අයිතම</span><input type="search" class="input-control" id="customItemsSearchInput" placeholder="search..." style="width:200px;padding:6px 10px;font-size:13px;" /></div>
+        <div class="table-wrap"><table><thead><tr><th>නම</th><th>කාණ්ඩය</th><th>මිල</th><th>ක්‍රියා</th></tr></thead><tbody id="customItemsManageBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CURRENT BILL -->
+    <section class="tab-panel" id="tab-current-bill"><div class="card"><div class="card-header"><span class="card-title">වත්මන් බිල</span><button type="button" class="btn-secondary" data-jump-tab="pos">← POS</button></div><div id="currentBillMirrorBody"></div></div></section>
+
+    <!-- TAB 6: TODAY INCOME -->
+    <section class="tab-panel" id="tab-today-income">
+      <div class="card">
+        <div class="card-header"><span class="card-title">අද දවසේ ආදායම</span><span class="card-hint" id="todayIncomeDateLabel"></span></div>
+        <div class="summary-cards">
+          <div class="stat-box"><div class="stat-label">අද මුදල්</div><div class="stat-value" id="todayTotalCash" style="color:var(--emerald-dark);">රු. 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">අද ඉතිරි ණය</div><div class="stat-value" id="todayTotalCredit" style="color:var(--amber-dark);">රු. 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">මුළු විකුණුම්</div><div class="stat-value" id="todayTotalGross">රු. 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">බිල් ගණන</div><div class="stat-value" id="todayBillCount">0</div></div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;"><table><thead><tr><th>කාණ්ඩය</th><th>මුදල් එකතුව</th></tr></thead><tbody id="todayCategoryBreakdownBody"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>බිල</th><th>අයිතම</th><th>ගෙවීම</th><th>මුදල</th><th>Receipt</th></tr></thead><tbody id="todayBillsTableBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: PRICES & SETTINGS -->
+    <section class="tab-panel" id="tab-prices">
+      <div class="card card-fuel">
+        <div class="card-header">
+          <span class="card-title">Google Sheet Sync සැකසුම්</span>
+          <div style="display:flex;gap:8px;"><button type="button" class="btn-secondary" id="syncNowBtn" style="padding:6px 11px;font-size:12.5px;">Sync Now</button><button type="button" class="btn-secondary" id="pullCloudNowBtn" style="padding:6px 11px;font-size:12.5px;">Pull</button></div>
+        </div>
+        <div class="settings-grid">
+          <div class="field-group"><label class="field-label" for="cloudShopIdInput">Shop ID</label><input type="text" class="input-control" id="cloudShopIdInput" /></div>
+          <div class="field-group" style="grid-column:span 2;"><label class="field-label" for="appsScriptUrlInput">Apps Script URL (.../exec)</label><input type="url" class="input-control" id="appsScriptUrlInput" /></div>
+        </div>
+        <div class="action-row" style="max-width:360px;"><button type="button" class="btn-primary" id="saveCloudConfigBtn">Save Sheet</button><button type="button" class="btn-secondary" id="clearCloudConfigBtn">Clear</button></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">කඩේ සැකසුම් &amp; මිල ගණන්</span></div>
+        <div class="settings-grid">
+          <div class="field-group"><label class="field-label" for="shopNameInput">කඩේ නම</label><input type="text" class="input-control" id="shopNameInput" /></div>
+          <div class="field-group"><label class="field-label" for="shopSubtitleInput">Sub-line</label><input type="text" class="input-control" id="shopSubtitleInput" /></div>
+        </div>
+        <div class="section-toggle-grid">
+          <label class="section-toggle-item" for="toggleSecVita"><span>විට වර්ග</span><input type="checkbox" id="toggleSecVita" /></label>
+          <label class="section-toggle-item" for="toggleSecCustom"><span>අලුත් අයිතම</span><input type="checkbox" id="toggleSecCustom" /></label>
+          <label class="section-toggle-item" for="toggleSecLoose"><span>බුලත්·පුවක්·දුංකොළ·හුණු</span><input type="checkbox" id="toggleSecLoose" /></label>
+          <label class="section-toggle-item" for="toggleSecFuel"><span>ඉන්ධන</span><input type="checkbox" id="toggleSecFuel" /></label>
+          <label class="section-toggle-item" for="toggleShowAllItemPrices"><span>සියලු මිල පෙන්වන්න</span><input type="checkbox" id="toggleShowAllItemPrices" /></label>
+          <label class="section-toggle-item" for="toggleSecCustomPriceSettings"><span>අලුත් අයිතම මිල</span><input type="checkbox" id="toggleSecCustomPriceSettings" /></label>
+        </div>
+        <div class="action-row" style="max-width:420px;margin-bottom:16px;"><button type="button" class="btn-primary" id="saveShopSettingsBtn">Save Settings</button><button type="button" class="btn-secondary" id="resetShopSettingsBtn">Default</button></div>
+        <div class="settings-grid" id="vitaPriceInputs"></div>
+        <div class="settings-grid">
+          <div class="field-group"><label class="field-label" for="priceBulathInput">බුලත්</label><input type="number" step="0.5" class="input-control" id="priceBulathInput" /></div>
+          <div class="field-group"><label class="field-label" for="pricePuwakInput">පුවක්</label><input type="number" step="0.5" class="input-control" id="pricePuwakInput" /></div>
+          <div class="field-group"><label class="field-label" for="priceDunkolaInput">දුංකොළ</label><input type="number" step="0.5" class="input-control" id="priceDunkolaInput" /></div>
+          <div class="field-group"><label class="field-label" for="priceDunkola250Input">දුංකොළ 250</label><input type="number" step="1" class="input-control" id="priceDunkola250Input" /></div>
+          <div class="field-group"><label class="field-label" for="priceHunuInput">හුණු</label><input type="number" step="1" class="input-control" id="priceHunuInput" /></div>
+          <div class="field-group"><label class="field-label" for="pricePetrol92Input">පෙට්‍රල් 92</label><input type="number" step="1" class="input-control" id="pricePetrol92Input" /></div>
+          <div class="field-group"><label class="field-label" for="priceTwoTInput">2T</label><input type="number" step="1" class="input-control" id="priceTwoTInput" /></div>
+          <div class="field-group"><label class="field-label" for="priceDieselInput">ඩීසල්</label><input type="number" step="1" class="input-control" id="priceDieselInput" /></div>
+          <div class="field-group"><label class="field-label" for="priceKeroseneInput">ලාම්පුතෙල්</label><input type="number" step="1" class="input-control" id="priceKeroseneInput" /></div>
+        </div>
+        <div class="action-row" style="max-width:420px;"><button type="button" class="btn-primary" id="savePricesBtn">Save Prices</button><button type="button" class="btn-secondary" id="resetPricesBtn">Default Prices</button></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: HISTORY -->
+    <section class="tab-panel" id="tab-history">
+      <div class="card">
+        <div class="card-header"><span class="card-title">බිල් ඉතිහාසය / ණය</span><button type="button" class="btn-danger" id="clearHistoryBtn">මකන්න</button></div>
+        <div class="credit-summary-grid" id="creditCustomerSummaryGrid"></div>
+        <div class="ledger-panel" id="creditLedgerPanel" style="display:none;">
+          <div class="card-header"><span class="card-title" id="creditLedgerTitle">Ledger</span><button type="button" class="btn-secondary" id="closeCreditLedgerBtn">වසන්න</button></div>
+          <div class="summary-cards" id="creditLedgerStats"></div>
+          <div class="table-wrap"><table><thead><tr><th>බිල</th><th>අයිතම</th><th>මුළු</th><th>ගෙවූ</th><th>ඉතිරි</th><th>ක්‍රියා</th></tr></thead><tbody id="creditLedgerTableBody"></tbody></table></div>
+        </div>
+        <div class="filter-bar">
+          <input type="date" class="input-control" id="historyDateFilter" />
+          <input type="month" class="input-control" id="historyMonthFilter" />
+          <select class="input-control" id="historyPayFilter"><option value="all">සියල්ල</option><option value="cash">Cash</option><option value="credit">ණය</option><option value="void">Void</option></select>
+          <button type="button" class="btn-secondary" id="resetHistoryFiltersBtn">Reset</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>බිල</th><th>විස්තරය</th><th>ක්‍රමය</th><th>මුදල</th><th>ක්‍රියා</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 9: REPORTS -->
+    <section class="tab-panel" id="tab-reports">
+      <div class="card">
+        <div class="card-header"><span class="card-title">වාර්තා සහ Backup</span></div>
+        <div class="backup-notice" id="backupReminderBanner"><span id="backupReminderText">Backup</span><button type="button" class="btn-secondary" id="bannerExportBtn">Backup</button></div>
+        <div class="summary-cards" id="dailyClosingGrid"></div>
+        <div class="filter-bar">
+          <input type="date" class="input-control" id="reportDateFilter" />
+          <input type="month" class="input-control" id="reportMonthFilter" />
+          <select class="input-control" id="reportPayFilter"><option value="all">සියල්ල</option><option value="cash">Cash</option><option value="credit">ණය</option></select>
+          <button type="button" class="btn-secondary" id="resetReportFiltersBtn">Reset</button>
+        </div>
+        <div class="summary-cards">
+          <div class="stat-box"><div class="stat-label">ආදායම</div><div class="stat-value" id="reportAllGross">රු. 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">Cash + ගෙවීම්</div><div class="stat-value" id="reportAllCash">රු. 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">ඉතිරි ණය</div><div class="stat-value" id="reportAllCredit" style="color:var(--amber-dark);">රු. 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">බිල්</div><div class="stat-value" id="reportAllCount">0</div></div>
+        </div>
+        <div class="action-row" style="max-width:440px;">
+          <button type="button" class="btn-secondary" id="exportJsonBtn">Export JSON</button>
+          <button type="button" class="btn-secondary" id="importJsonTriggerBtn">Import JSON</button>
+          <input type="file" id="importJsonFileInput" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Quick Price Edit Modal (from POS click) -->
+  <div class="modal-backdrop" id="priceEditModal">
+    <div class="modal-card">
+      <div class="card-header"><span class="card-title" id="priceEditTitle">මිල වෙනස් කරන්න</span><button type="button" class="btn-secondary" id="closePriceEditBtn">✕</button></div>
+      <div class="field-group" style="margin-bottom:12px;">
+        <label class="field-label" for="priceEditInput">නව මිල (රු.)</label>
+        <input type="number" min="0" step="0.5" class="input-control" id="priceEditInput" />
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="savePriceEditBtn">Save මිල</button>
+        <button type="button" class="btn-secondary" id="cancelPriceEditBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="receiptModal"><div class="modal-card"><div class="card-header no-print"><span class="card-title">Receipt</span><button type="button" class="btn-secondary" id="closeReceiptModalBtn">✕</button></div><div class="receipt-box" id="receiptContentBox"></div><div class="action-row no-print"><button type="button" class="btn-primary" id="printReceiptNowBtn">Print</button><button type="button" class="btn-secondary" id="closeReceiptModalBtn2">වසන්න</button></div></div></div>
+  <div class="modal-backdrop" id="partialPayModal"><div class="modal-card"><div class="card-header"><span class="card-title">ණය කොටසක් ගෙවන්න</span><button type="button" class="btn-secondary" id="closePartialModalBtn">✕</button></div><p class="card-hint" id="partialPayInfoText" style="margin-bottom:10px;"></p><input type="number" min="0.01" step="1" class="input-control" id="partialPayAmountInput" style="margin-bottom:12px;" /><div class="action-row"><button type="button" class="btn-primary" id="confirmPartialPayBtn">Save</button><button type="button" class="btn-secondary" id="closePartialModalBtn2">Cancel</button></div></div></div>
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const APP_VERSION = "23.1.21v";
+      const STORAGE_PREFIX = "bulath_pos_23_1_21v_";
+      const LEGACY_PREFIXES = ["bulath_pos_23_1_20v_", "bulath_pos_23_1_19v_", "bulath_pos_v83_"];
+      const CATS = ["විට", "බුලත්·පුවක්·දුංකොළ·හුණු", "ඉන්ධන", "වෙනත්"];
+
+      function normCat(c) {
+        const s = String(c || "").trim();
+        if (CATS.includes(s)) return s;
+        if (s.includes("විට")) return "විට";
+        if (s.includes("බුලත්") || s.includes("පුවක්")) return "බුලත්·පුවක්·දුංකොළ·හුණු";
+        if (s.includes("ඉන්ධන") || s.includes("පෙට්‍රල්") || s.includes("ඩීසල්")) return "ඉන්ධන";
+        return "වෙනත්";
+      }
+
+      const DEFAULT_SHOP_SETTINGS = {
+        shopName: "බුලත් කඩේ POS",
+        shopSubtitle: "විට · බුලත් · පුවක් · දුංකොළ · හුණු · පෙට්‍රල් 92 (2T) · ඔටෝ ඩීසල් · ලාම්පුතෙල්",
+        showAllItemPrices: true,
+        showCustomPrice: true,
+        sections: { vita: true, custom: true, loose: true, fuel: true }
+      };
+      const DEFAULT_PRICES = {
+        vita: { "සාමාන්‍ය විට": 100, "ස්පෙෂල් විට": 150, "පැණි විට": 120, "බුලත් විට (ලොකු)": 200, "දුම්කොළ විට": 130, "කපුරු විට": 120 },
+        bulath: 10, puwak: 15, dunkola: 5, dunkola250Price: 250, hunu: 20, petrol92: 500, twoT: 50, diesel: 480, kerosene: 350
+      };
+      const PETROL92_MEASURES = [
+        { key: "half_bottle", label: "බාගේ", liters: 0.5 }, { key: "bottle", label: "බෝතලය", liters: 0.75 }, { key: "liter", label: "ලීටරය", liters: 1 },
+        { key: "1_5l", label: "1.5L", liters: 1.5 }, { key: "2l", label: "2L", liters: 2 }, { key: "3l", label: "3L", liters: 3 }
+      ];
+      const STANDARD_LITER_MEASURES = [
+        { key: "kaala", label: "කාල", liters: 0.2 }, { key: "half_bottle", label: "බාගේ", liters: 0.5 }, { key: "bottle", label: "බෝතලය", liters: 0.8 },
+        { key: "1_5l", label: "1.5L", liters: 1.5 }, { key: "2l", label: "2L", liters: 2 }, { key: "3l", label: "3L", liters: 3 }
+      ];
+
+      const k = n => STORAGE_PREFIX + n;
+      const readJson = (key, fb) => { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : null; } catch { return fb; } };
+      const writeJson = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} };
+      const migrate = (n, fb) => {
+        const cur = readJson(k(n), null);
+        if (cur !== null) return cur;
+        for (const p of LEGACY_PREFIXES) {
+          const old = readJson(p + n, null);
+          if (old !== null) { writeJson(k(n), old); return old; }
+        }
+        return fb;
+      };
+      const setText = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+      const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const rs = n => "රු. " + (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const shortRs = n => "රු. " + (Number.isInteger(Number(n)) ? String(n) : Number(n || 0).toFixed(2));
+      const round10 = n => (Number(n) || 0) <= 0 ? 0 : Number((Math.ceil((Number(n) || 0) / 10) * 10).toFixed(2));
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+      }
+
+      const normShop = raw => {
+        const s = raw && typeof raw === "object" ? raw : {};
+        const sec = s.sections && typeof s.sections === "object" ? s.sections : {};
+        return {
+          shopName: String(s.shopName || DEFAULT_SHOP_SETTINGS.shopName).trim() || DEFAULT_SHOP_SETTINGS.shopName,
+          shopSubtitle: s.shopSubtitle !== undefined ? String(s.shopSubtitle) : DEFAULT_SHOP_SETTINGS.shopSubtitle,
+          showAllItemPrices: s.showAllItemPrices !== undefined ? Boolean(s.showAllItemPrices) : true,
+          showCustomPrice: s.showCustomPrice !== undefined ? Boolean(s.showCustomPrice) : true,
+          sections: {
+            vita: sec.vita !== undefined ? Boolean(sec.vita) : true,
+            custom: sec.custom !== undefined ? Boolean(sec.custom) : true,
+            loose: sec.loose !== undefined ? Boolean(sec.loose) : true,
+            fuel: sec.fuel !== undefined ? Boolean(sec.fuel) : true
+          }
+        };
+      };
+      const normPrices = raw => ({
+        vita: Object.assign({}, DEFAULT_PRICES.vita, (raw && raw.vita) || {}),
+        bulath: Number(raw?.bulath ?? DEFAULT_PRICES.bulath),
+        puwak: Number(raw?.puwak ?? DEFAULT_PRICES.puwak),
+        dunkola: Number(raw?.dunkola ?? DEFAULT_PRICES.dunkola),
+        dunkola250Price: Number(raw?.dunkola250Price ?? DEFAULT_PRICES.dunkola250Price),
+        hunu: Number(raw?.hunu ?? DEFAULT_PRICES.hunu),
+        petrol92: Number(raw?.petrol92 ?? DEFAULT_PRICES.petrol92),
+        twoT: Number(raw?.twoT ?? DEFAULT_PRICES.twoT),
+        diesel: Number(raw?.diesel ?? DEFAULT_PRICES.diesel),
+        kerosene: Number(raw?.kerosene ?? DEFAULT_PRICES.kerosene)
+      });
+      const normCustom = raw => Array.isArray(raw) ? raw.filter(i => i && i.name).map(i => ({
+        id: String(i.id || "c_" + Math.random().toString(36).slice(2, 8)),
+        name: String(i.name).trim(),
+        price: Math.max(0, Number(i.price) || 0),
+        category: normCat(i.category)
+      })) : [];
+      const normBills = raw => Array.isArray(raw) ? raw.map((b, idx) => {
+        const voided = Boolean(b.voided);
+        const total = Number(b.total) || 0;
+        const paidAmount = voided ? 0 : (b.paidAmount !== undefined ? Math.max(0, Number(b.paidAmount) || 0) : (b.paymentMode === "cash" || b.settled ? total : 0));
+        const remainingCredit = (!voided && b.paymentMode === "credit") ? Math.max(0, Number((total - paidAmount).toFixed(2))) : 0;
+        return Object.assign({}, b, { billNo: Number(b.billNo) > 0 ? Number(b.billNo) : raw.length - idx, voided, total, paidAmount, remainingCredit, settled: voided ? true : (b.paymentMode === "cash" ? true : remainingCredit <= 0) });
+      }) : [];
+
+      const initBills = normBills(migrate("bills", []));
+      const state = {
+        theme: localStorage.getItem(k("theme")) || "light",
+        priceEditMode: false,
+        editingPriceTarget: null,
+        shopSettings: normShop(migrate("shopSettings", DEFAULT_SHOP_SETTINGS)),
+        prices: normPrices(migrate("prices", DEFAULT_PRICES)),
+        customItems: normCustom(migrate("customItems", [])),
+        hiddenItemIds: (migrate("hiddenItemIds", []) || []).map(String),
+        bill: migrate("bill", []) || [],
+        bills: initBills,
+        nextBillNo: Math.max(initBills.reduce((m, b) => Math.max(m, b.billNo || 0), 0) + 1, Number(migrate("nextBillNo", 1)) || 1),
+        lastBackupDate: String(migrate("lastBackupDate", "") || ""),
+        selectedLedgerCustomer: "",
+        paymentMode: "cash",
+        activeTab: "pos",
+        petrol92TwoTActive: false,
+        editingCustomIndex: null,
+        partialPayBillIndex: null
+      };
+
+      const SheetSync = (() => {
+        const CFG_KEY = k("sheet_cfg");
+        let busy = false, timer = null, lastHash = "";
+        const getCfg = () => {
+          const s = readJson(CFG_KEY, null);
+          if (s && typeof s === "object") return { shopId: String(s.shopId || "bulath_kade_01").trim() || "bulath_kade_01", url: String(s.url || "").trim(), lastSyncedAt: String(s.lastSyncedAt || "") };
+          for (const p of LEGACY_PREFIXES) { const old = readJson(p + "sheet_cfg", null); if (old && old.url) { const n = { shopId: old.shopId || "bulath_kade_01", url: old.url, lastSyncedAt: "" }; writeJson(CFG_KEY, n); return n; } }
+          return { shopId: "bulath_kade_01", url: "", lastSyncedAt: "" };
+        };
+        const saveCfg = c => writeJson(CFG_KEY, c);
+        const setPill = (t, off) => { const el = document.getElementById("cloudSyncStatusPill"); if (el) { el.textContent = t; el.classList.toggle("offline", Boolean(off)); } };
+        const hashSnap = o => { const s = JSON.stringify(o); let h = 0; for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return String(h); };
+        const updateBadge = () => { const c = getCfg(); if (!c.url || !navigator.onLine) return setPill("Sheet: Offline", true); setPill(c.lastSyncedAt ? "Sheet: Synced" : "Sheet: Ready", false); };
+        const schedulePush = () => { if (!getCfg().url) return; clearTimeout(timer); timer = setTimeout(() => flush(false), 750); };
+        const flush = async (force = false) => {
+          const c = getCfg(); if (!c.url || !navigator.onLine || busy) return updateBadge();
+          const snapState = { theme: state.theme, shopSettings: state.shopSettings, prices: state.prices, customItems: state.customItems, hiddenItemIds: state.hiddenItemIds, bills: state.bills, nextBillNo: state.nextBillNo };
+          const h = hashSnap(snapState);
+          if (!force && h === lastHash) return;
+          busy = true; setPill("Sheet: Syncing...", false);
+          const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 12000);
+          try {
+            const res = await fetch(c.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ shopId: c.shopId, snapshotHash: h, payload: { type: "sync_snapshot", version: APP_VERSION, state: snapState } }), signal: ctrl.signal });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            lastHash = h; c.lastSyncedAt = new Date().toISOString(); saveCfg(c); setPill("Sheet: Synced", false);
+          } catch { setPill("Sheet: Retry", true); } finally { clearTimeout(to); busy = false; }
+        };
+        const pull = async (showMsg = false) => {
+          const c = getCfg(); if (!c.url || !navigator.onLine || busy) return;
+          try {
+            const sep = c.url.includes("?") ? "&" : "?";
+            const res = await fetch(`${c.url}${sep}shopId=${encodeURIComponent(c.shopId)}&_t=${Date.now()}`);
+            const json = await res.json(); const remote = json?.data?.state; if (!remote) return;
+            if (remote.shopSettings) { state.shopSettings = normShop(remote.shopSettings); writeJson(k("shopSettings"), state.shopSettings); }
+            if (remote.prices) { state.prices = normPrices(remote.prices); writeJson(k("prices"), state.prices); }
+            if (Array.isArray(remote.hiddenItemIds)) { state.hiddenItemIds = remote.hiddenItemIds.map(String); writeJson(k("hiddenItemIds"), state.hiddenItemIds); }
+            if (Array.isArray(remote.customItems)) { state.customItems = normCustom(remote.customItems); writeJson(k("customItems"), state.customItems); }
+            if (Array.isArray(remote.bills)) {
+              const map = new Map();
+              [...normBills(remote.bills), ...state.bills].forEach(b => { if (b && b.id) map.set(String(b.id), b); });
+              state.bills = Array.from(map.values()).sort((a, b) => (b.billNo || 0) - (a.billNo || 0));
+              state.nextBillNo = Math.max(state.bills.reduce((m, b) => Math.max(m, b.billNo || 0), 0) + 1, Number(remote.nextBillNo) || 1);
+              writeJson(k("bills"), state.bills); writeJson(k("nextBillNo"), state.nextBillNo);
+            }
+            lastHash = hashSnap({ theme: state.theme, shopSettings: state.shopSettings, prices: state.prices, customItems: state.customItems, hiddenItemIds: state.hiddenItemIds, bills: state.bills, nextBillNo: state.nextBillNo });
+            renderAll(); if (showMsg) showToast("Sheet Pull සම්පූර්ණයි");
+          } catch { if (showMsg) showToast("Sheet Pull අසාර්ථකයි"); }
+        };
+        return { getCfg, saveCfg, updateBadge, schedulePush, flush, pull };
+      })();
+
+      const getCashCollected = b => (!b || b.voided) ? 0 : (b.paymentMode === "credit" ? Math.max(0, (Number(b.total) || 0) - (Number(b.remainingCredit) || 0)) : (Number(b.total) || 0));
+      const getCreditDue = b => (!b || b.voided || b.paymentMode !== "credit") ? 0 : Math.max(0, Number(b.remainingCredit) || 0);
+      const isHidden = id => state.hiddenItemIds.includes(String(id));
+      const billCode = n => "#" + String(Math.max(1, Number(n) || 1)).padStart(4, "0");
+      const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
+      function calcPetrol92(m, twoT) {
+        const r = Number(state.prices.petrol92) || 0, o = Number(state.prices.twoT) || 0;
+        const base = m.key === "half_bottle" ? r / 2 : m.key === "bottle" ? r * 0.75 : r * m.liters;
+        return Number((base + (twoT ? o * m.liters : 0)).toFixed(2));
+      }
+      function calcKerosene(m) {
+        const r = Number(state.prices.kerosene) || 0;
+        return Number((m.key === "kaala" ? r / 5 : r * m.liters).toFixed(2));
+      }
+
+      function openPriceEditModal(target) {
+        state.editingPriceTarget = target;
+        setText("priceEditTitle", `මිල වෙනස් කරන්න — ${target.label}`);
+        setVal("priceEditInput", target.price);
+        document.getElementById("priceEditModal").classList.add("open");
+        document.getElementById("priceEditInput").focus();
+      }
+
+      function savePriceEditModal() {
+        const t = state.editingPriceTarget;
+        if (!t) return;
+        const val = Math.max(0, Number(document.getElementById("priceEditInput").value) || 0);
+        if (t.kind === "vita") {
+          state.prices.vita[t.name] = val;
+          writeJson(k("prices"), state.prices);
+        } else if (t.kind === "custom") {
+          const it = state.customItems.find(x => x.id === t.id);
+          if (it) { it.price = val; writeJson(k("customItems"), state.customItems); }
+        }
+        state.editingPriceTarget = null;
+        document.getElementById("priceEditModal").classList.remove("open");
+        renderAll();
+        SheetSync.schedulePush();
+        showToast(`${t.label} මිල ${shortRs(val)} ලෙස Save වුණා`);
+      }
+
+      function appendLineItem(id, name, category, unitPrice, qtyToAdd) {
+        const cat = normCat(category);
+        const found = state.bill.find(i => i.id === id);
+        if (found) { found.qty = Number((found.qty + qtyToAdd).toFixed(3)); found.subtotal = Number((found.qty * found.unitPrice).toFixed(2)); }
+        else state.bill.push({ id, name, category: cat, unitPrice, qty: Number(qtyToAdd.toFixed(3)), subtotal: Number((qtyToAdd * unitPrice).toFixed(2)) });
+        writeJson(k("bill"), state.bill);
+        renderBill();
+        const box = document.getElementById("billTotalBox");
+        if (box) { box.classList.remove("pulse"); void box.offsetWidth; box.classList.add("pulse"); }
+        showToast(`${name} බිලට එකතු වුණා`);
+      }
+
+      function setExactLoose(id, name, unitPrice, qty, subOverride) {
+        const idx = state.bill.findIndex(i => i.id === id);
+        if (!(qty > 0)) { if (idx !== -1) state.bill.splice(idx, 1); writeJson(k("bill"), state.bill); renderBill(); return; }
+        const sub = subOverride !== undefined ? Number(Number(subOverride).toFixed(2)) : Number((qty * unitPrice).toFixed(2));
+        if (idx !== -1) Object.assign(state.bill[idx], { qty, unitPrice, subtotal: sub });
+        else state.bill.push({ id, name, category: "බුලත්·පුවක්·දුංකොළ·හුණු", unitPrice, qty, subtotal: sub });
+        writeJson(k("bill"), state.bill);
+        renderBill();
+      }
+
+      function renderVitaGrid() {
+        const grid = document.getElementById("vitaGrid");
+        const box = document.getElementById("vitaCustomBox");
+        const extra = document.getElementById("vitaCustomItemsGrid");
+        const showP = state.shopSettings.showAllItemPrices;
+        grid.innerHTML = Object.entries(state.prices.vita).filter(([n]) => !isHidden("vita_" + n)).map(([n, p]) =>
+          `<button type="button" class="vita-btn" data-add-item="vita_${esc(n)}|${esc(n)}|විට|${p}" data-edit-kind="vita" data-edit-name="${esc(n)}" data-edit-price="${p}">
+            <span class="vita-name">${esc(n)}</span>
+            ${showP ? `<span class="vita-price">${esc(shortRs(p))}</span>` : ""}
+            <span class="inline-edit-chip">✎ මිල වෙනස් කරන්න</span>
+          </button>`
+        ).join("");
+        const cVita = state.customItems.filter(i => normCat(i.category) === "විට" && !isHidden(i.id));
+        box.style.display = cVita.length ? "block" : "none";
+        extra.innerHTML = cVita.map(i =>
+          `<button type="button" class="category-extra-btn" data-add-item="${esc(i.id)}|${esc(i.name)}|විට|${i.price}" data-edit-kind="custom" data-edit-id="${esc(i.id)}" data-edit-name="${esc(i.name)}" data-edit-price="${i.price}">
+            <span class="vita-name" style="font-size:13px;">${esc(i.name)}</span>
+            ${showP ? `<span class="custom-item-price">${esc(shortRs(i.price))}</span>` : ""}
+            <span class="inline-edit-chip">✎ මිල</span>
+          </button>`
+        ).join("");
+      }
+
+      function renderCustomItemsSection() {
+        const card = document.getElementById("customItemsCard");
+        const grid = document.getElementById("customItemsGrid");
+        const other = state.customItems.filter(i => normCat(i.category) === "වෙනත්" && !isHidden(i.id));
+        const showP = state.shopSettings.showCustomPrice && state.shopSettings.showAllItemPrices;
+        if (state.shopSettings.sections.custom && other.length) {
+          card.style.display = "block";
+          grid.innerHTML = other.map(i =>
+            `<button type="button" class="custom-item-btn" data-add-item="${esc(i.id)}|${esc(i.name)}|වෙනත්|${i.price}" data-edit-kind="custom" data-edit-id="${esc(i.id)}" data-edit-name="${esc(i.name)}" data-edit-price="${i.price}">
+              <span class="vita-name">${esc(i.name)}</span>
+              ${showP ? `<span class="custom-item-price">${esc(shortRs(i.price))}</span>` : ""}
+              <span class="inline-edit-chip">✎ මිල වෙනස් කරන්න</span>
+            </button>`
+          ).join("");
+        } else card.style.display = "none";
+
+        const renderSub = (boxId, gridId, cat) => {
+          const list = state.customItems.filter(i => normCat(i.category) === cat && !isHidden(i.id));
+          document.getElementById(boxId).style.display = list.length ? "block" : "none";
+          document.getElementById(gridId).innerHTML = list.map(i =>
+            `<button type="button" class="category-extra-btn" data-add-item="${esc(i.id)}|${esc(i.name)}|${esc(cat)}|${i.price}" data-edit-kind="custom" data-edit-id="${esc(i.id)}" data-edit-name="${esc(i.name)}" data-edit-price="${i.price}">
+              <span class="vita-name" style="font-size:13px;">${esc(i.name)}</span>
+              ${showP ? `<span class="custom-item-price">${esc(shortRs(i.price))}</span>` : ""}
+              <span class="inline-edit-chip">✎ මිල</span>
+            </button>`
+          ).join("");
+        };
+        renderSub("looseCustomBox", "looseCustomItemsGrid", "බුලත්·පුවක්·දුංකොළ·හුණු");
+        renderSub("fuelCustomBox", "fuelCustomItemsGrid", "ඉන්ධන");
+
+        const q = String(document.getElementById("customItemsSearchInput")?.value || "").trim().toLowerCase();
+        const rows = state.customItems.map((item, origIdx) => ({ item, origIdx })).filter(({ item }) => !q || item.name.toLowerCase().includes(q) || normCat(item.category).toLowerCase().includes(q));
+        document.getElementById("customItemsManageBody").innerHTML = rows.length ? rows.map(({ item, origIdx }) =>
+          `<tr><td><strong>${esc(item.name)}</strong></td><td><span class="badge-group">${esc(normCat(item.category))}</span></td><td>${rs(item.price)}</td><td><button type="button" class="btn-secondary" style="padding:4px 8px;font-size:12px;" data-edit-custom="${origIdx}">Edit</button> <button type="button" class="del-btn" data-del-custom="${origIdx}">මකන්න</button></td></tr>`
+        ).join("") : `<tr><td colspan="4" class="empty-msg">අයිතම නැත</td></tr>`;
+      }
+
+      function renderLoosePreviews() {
+        setVal("inlinePriceBulath", state.prices.bulath);
+        setVal("inlinePricePuwak", state.prices.puwak);
+        setVal("inlinePriceDunkola", state.prices.dunkola);
+        setVal("inlinePriceDunkola250", state.prices.dunkola250Price);
+        setVal("inlinePriceHunu", state.prices.hunu);
+
+        const bQty = Number(document.getElementById("bulathQtyInput")?.value || 0);
+        const bAmt = Number(document.getElementById("bulathAmountInput")?.value || 0);
+        const pQty = Number(document.getElementById("puwakQtyInput")?.value || 0);
+        const pAmt = Number(document.getElementById("puwakAmountInput")?.value || 0);
+        const dQty = Number(document.getElementById("dunkolaQtyInput")?.value || 0);
+        const hQty = Number(document.getElementById("hunuQtyInput")?.value || 0);
+        setText("bulathPreview", rs(bAmt > 0 ? bAmt : bQty * state.prices.bulath));
+        setText("puwakPreview", rs(pAmt > 0 ? pAmt : pQty * state.prices.puwak));
+        setText("dunkolaPreview", rs(dQty * state.prices.dunkola));
+        setText("hunuPreview", rs(hQty * state.prices.hunu));
+        setText("bulathQtyLabel", bQty > 0 ? `බුලත් (Qty: ${bQty})` : "බුලත්");
+        setText("puwakQtyLabel", pQty > 0 ? `පුවක් (Qty: ${pQty})` : "පුවක්");
+      }
+
+      function renderFuelSection() {
+        setVal("inlinePricePetrol92", state.prices.petrol92);
+        setVal("inlinePriceTwoT", state.prices.twoT);
+        setVal("inlinePriceDiesel", state.prices.diesel);
+        setVal("inlinePriceKerosene", state.prices.kerosene);
+
+        const twoT = state.petrol92TwoTActive;
+        const showP = state.shopSettings.showAllItemPrices;
+        const btn = document.getElementById("petrol92TwoTBtn");
+        btn.classList.toggle("active", twoT);
+        btn.textContent = twoT ? "2T ON" : "2T";
+
+        document.getElementById("petrol92Measures").innerHTML = PETROL92_MEASURES.map(m => {
+          const amt = calcPetrol92(m, twoT);
+          const title = `පෙට්‍රල් 92 - ${m.label}${twoT ? " + 2T" : ""}`;
+          return `<button type="button" class="measure-btn" data-add-item="p92_${m.key}_${twoT ? "2t" : "plain"}|${esc(title)}|ඉන්ධන|${amt}"><span class="measure-name">${esc(m.label)}</span>${showP ? `<span class="measure-price">${esc(shortRs(amt))}</span>` : ""}</button>`;
+        }).join("");
+        document.getElementById("dieselMeasures").innerHTML = STANDARD_LITER_MEASURES.map(m => {
+          const amt = Number((state.prices.diesel * m.liters).toFixed(2));
+          return `<button type="button" class="measure-btn" data-add-item="diesel_${m.key}|ඔටෝ ඩීසල් - ${m.label}|ඉන්ධන|${amt}"><span class="measure-name">${esc(m.label)}</span>${showP ? `<span class="measure-price">${esc(shortRs(amt))}</span>` : ""}</button>`;
+        }).join("");
+        document.getElementById("keroseneMeasures").innerHTML = STANDARD_LITER_MEASURES.map(m => {
+          const amt = calcKerosene(m);
+          return `<button type="button" class="measure-btn" data-add-item="kerosene_${m.key}|ලාම්පුතෙල් - ${m.label}|ඉන්ධන|${amt}"><span class="measure-name">${esc(m.label)}</span>${showP ? `<span class="measure-price">${esc(shortRs(amt))}</span>` : ""}</button>`;
+        }).join("");
+      }
+
+      function buildCatalog() {
+        const list = [];
+        Object.entries(state.prices.vita).forEach(([n, p]) => { if (!isHidden("vita_" + n)) list.push({ group: "විට", name: n, price: p, id: "vita_" + n, category: "විට" }); });
+        state.customItems.filter(i => !isHidden(i.id)).forEach(i => {
+          const cat = normCat(i.category);
+          list.push({ group: cat === "වෙනත්" ? "අලුත් අයිතම" : cat, name: `${i.name} (${cat})`, price: i.price, id: i.id, category: cat, rawName: i.name });
+        });
+        return list;
+      }
+      const getFilteredCatalog = () => {
+        const g = document.getElementById("allItemsFilterSelect")?.value || "all";
+        const q = String(document.getElementById("allItemsSearchInput")?.value || "").trim().toLowerCase();
+        return buildCatalog().filter(e => (g === "all" || e.group === g) && (!q || e.name.toLowerCase().includes(q)));
+      };
+      function renderAllItemsCatalog() {
+        const all = buildCatalog();
+        setText("allItemsCountVal", String(all.length));
+        setText("allItemsVitaCountVal", String(Object.keys(state.prices.vita).length));
+        setText("allItemsCustomCountVal", String(state.customItems.length));
+        const rows = getFilteredCatalog();
+        document.getElementById("allItemsCatalogBody").innerHTML = rows.length ? rows.map((e, i) =>
+          `<tr><td><span class="badge-group">${esc(e.group)}</span></td><td><strong>${esc(e.name)}</strong></td><td><strong>${rs(e.price)}</strong></td><td><button type="button" class="btn-secondary" style="padding:5px 10px;font-size:12px;" data-cat-add="${i}">+ Add</button> <button type="button" class="del-btn" data-cat-del="${i}">Del</button></td></tr>`
+        ).join("") : `<tr><td colspan="4" class="empty-msg">අයිතම නැත</td></tr>`;
+      }
+
+      const getBillTotal = () => round10(state.bill.reduce((s, i) => s + (Number(i.subtotal) || 0), 0));
+      function updateCashBalance() {
+        const total = getBillTotal(), given = Number(document.getElementById("cashGivenInput")?.value || 0);
+        const box = document.getElementById("balanceDisplayBox"), val = document.getElementById("balanceAmountVal");
+        if (!given) { box.classList.remove("short"); val.textContent = rs(0); return; }
+        const diff = Number((given - total).toFixed(2));
+        box.classList.toggle("short", diff < 0);
+        val.textContent = diff < 0 ? `හිඟ: ${rs(Math.abs(diff))}` : rs(diff);
+      }
+
+      function renderBill() {
+        setText("billPanelTitle", `වත්මන් බිල (${billCode(state.nextBillNo)})`);
+        const total = getBillTotal();
+        setText("billGrandTotal", rs(total)); setText("currentItemsCountVal", String(state.bill.length)); setText("currentItemsTotalVal", rs(total));
+        document.getElementById("billItemsContainer").innerHTML = state.bill.length ? state.bill.map((it, i) =>
+          `<div class="bill-row"><div class="bill-row-info"><div class="bill-row-title">${esc(it.name)}</div><div class="bill-row-meta">${it.qty} × ${rs(it.unitPrice)} = <strong>${rs(it.subtotal)}</strong></div></div><div class="bill-row-actions"><button type="button" class="qty-btn" data-dec="${i}">−</button><button type="button" class="qty-btn" data-inc="${i}">+</button><button type="button" class="del-btn" data-del="${i}">✕</button></div></div>`
+        ).join("") : `<div class="empty-msg">බිලේ දැනට අයිතම නැත</div>`;
+        document.getElementById("currentItemsTableBody").innerHTML = state.bill.length ? state.bill.map((it, i) =>
+          `<tr><td><strong>${esc(it.name)}</strong></td><td><span class="badge-cat">${esc(it.category)}</span></td><td>${it.qty}</td><td>${rs(it.unitPrice)}</td><td><strong>${rs(it.subtotal)}</strong></td><td><button type="button" class="qty-btn" data-dec="${i}">−</button> <button type="button" class="qty-btn" data-inc="${i}">+</button> <button type="button" class="del-btn" data-del="${i}">✕</button></td></tr>`
+        ).join("") : `<tr><td colspan="6" class="empty-msg">අයිතම නැත</td></tr>`;
+        updateCashBalance();
+      }.cash-change-panel {
+  display: block;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.cash-change-panel.hidden {
+  display: none !important;
+}
+
+
+      function renderTodayAndHistory() {
+        const tk = todayKey();
+        let cash = 0, credit = 0, gross = 0, cnt = 0;
+        const cats = {};
+        state.bills.forEach(b => {
+          if (b.dateKey !== tk || b.voided) return;
+          cnt++; gross += b.total || 0; cash += getCashCollected(b); credit += getCreditDue(b);
+          (b.items || []).forEach(i => { const c = normCat(i.category); cats[c] = (cats[c] || 0) + (i.subtotal || 0); });
+        });
+        setText("topTodayIncome", `අද මුදල්: ${rs(cash)}`);
+        setText("todayTotalCash", rs(cash)); setText("todayTotalCredit", rs(credit)); setText("todayTotalGross", rs(gross)); setText("todayBillCount", String(cnt));
+        document.getElementById("todayCategoryBreakdownBody").innerHTML = Object.entries(cats).map(([c, v]) => `<tr><td><strong>${esc(c)}</strong></td><td>${rs(v)}</td></tr>`).join("") || `<tr><td colspan="2" class="empty-msg">දත්ත නැත</td></tr>`;
+        const tBills = state.bills.map((b, i) => ({ b, i })).filter(x => x.b.dateKey === tk);
+        document.getElementById("todayBillsTableBody").innerHTML = tBills.map(({ b, i }) =>
+          `<tr class="${b.voided ? "void-row" : ""}"><td><strong>${billCode(b.billNo)}</strong><br><small>${esc(b.timeText || "")}</small></td><td>${(b.items || []).map(x => `${esc(x.name)} ×${x.qty}`).join(", ")}</td><td>${b.voided ? `<span class="badge-void">VOID</span>` : b.paymentMode === "credit" ? `<span class="badge-credit">ණය: ${esc(b.customerName || "")}</span>` : `<span class="badge-cash">Cash</span>`}</td><td><strong>${rs(b.total)}</strong></td><td><button type="button" class="btn-secondary" style="padding:4px 8px;font-size:12px;" data-receipt="${i}">Receipt</button></td></tr>`
+        ).join("") || `<tr><td colspan="5" class="empty-msg">බිල් නැත</td></tr>`;
+
+        const df = document.getElementById("historyDateFilter")?.value || "", mf = document.getElementById("historyMonthFilter")?.value || "", pf = document.getElementById("historyPayFilter")?.value || "all";
+        const hRows = state.bills.map((b, i) => ({ b, i })).filter(({ b }) => (!df || b.dateKey === df) && (!mf || (b.dateKey || "").startsWith(mf)) && (pf === "all" || (pf === "void" ? b.voided : b.paymentMode === pf)));
+        document.getElementById("historyTableBody").innerHTML = hRows.map(({ b, i }) => {
+          const due = getCreditDue(b);
+          return `<tr class="${b.voided ? "void-row" : ""}"><td><strong>${billCode(b.billNo)}</strong> · ${esc(b.dateText || "")}</td><td>${(b.items || []).map(x => `${esc(x.name)} ×${x.qty}`).join(", ")}</td><td>${b.voided ? `<span class="badge-void">VOID</span>` : b.paymentMode === "credit" ? `<span class="badge-credit">ණය: ${esc(b.customerName || "")}</span>` : `<span class="badge-cash">Cash</span>`}</td><td><strong>${rs(b.total)}</strong>${due > 0 ? `<br><small style="color:var(--amber-dark);">ඉතිරි: ${rs(due)}</small>` : ""}</td><td><button type="button" class="btn-secondary" style="padding:4px 8px;font-size:12px;" data-receipt="${i}">Receipt</button> ${!b.voided && due > 0 ? `<button type="button" class="btn-secondary" style="padding:4px 8px;font-size:12px;" data-partial="${i}">ගෙවන්න</button>` : ""} ${!b.voided ? `<button type="button" class="del-btn" data-void="${i}">Void</button>` : ""} <button type="button" class="del-btn" data-del-hist="${i}">මකන්න</button></td></tr>`;
+        }).join("") || `<tr><td colspan="5" class="empty-msg">ඉතිහාසයක් නැත</td></tr>`;
+
+        setText("backupReminderText", state.lastBackupDate === tk ? `අද (${tk}) Backup සුරකින ලදී.` : "දෛනික JSON Backup එකක් ගන්න.");
+        const valid = state.bills.filter(b => !b.voided);
+        setText("reportAllGross", rs(valid.reduce((s, b) => s + (b.total || 0), 0)));
+        setText("reportAllCash", rs(valid.reduce((s, b) => s + getCashCollected(b), 0)));
+        setText("reportAllCredit", rs(valid.reduce((s, b) => s + getCreditDue(b), 0)));
+        setText("reportAllCount", String(valid.length));
+      }
+
+      function applySettingsUi() {
+        const s = state.shopSettings;
+        setText("headerShopName", s.shopName); setText("headerShopSub", s.shopSubtitle);
+        document.getElementById("posSectionVita").style.display = s.sections.vita ? "block" : "none";
+        document.getElementById("posSectionLoose").style.display = s.sections.loose ? "block" : "none";
+        document.getElementById("posSectionFuel").style.display = s.sections.fuel ? "block" : "none";
+        setVal("shopNameInput", s.shopName); setVal("shopSubtitleInput", s.shopSubtitle);
+        document.getElementById("toggleSecVita").checked = s.sections.vita;
+        document.getElementById("toggleSecCustom").checked = s.sections.custom;
+        document.getElementById("toggleSecLoose").checked = s.sections.loose;
+        document.getElementById("toggleSecFuel").checked = s.sections.fuel;
+        document.getElementById("toggleShowAllItemPrices").checked = s.showAllItemPrices;
+        document.getElementById("toggleSecCustomPriceSettings").checked = s.showCustomPrice;
+        document.getElementById("toggleShowCustomPrice").checked = s.showCustomPrice;
+      }
+
+      function renderAll() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.body.classList.toggle("price-edit-mode", state.priceEditMode);
+        const peBtn = document.getElementById("priceEditModeBtn");
+        peBtn.classList.toggle("active", state.priceEditMode);
+        peBtn.setAttribute("aria-pressed", String(state.priceEditMode));
+        peBtn.textContent = state.priceEditMode ? "✓ මිල Edit ON" : "✎ මිල වෙනස් කරන්න";
+
+        setText("themeSwitchLabel", state.theme === "dark" ? "Dark Mode" : "Light Mode");
+        document.getElementById("themeSwitchBtn").setAttribute("aria-checked", String(state.theme === "dark"));
+        applySettingsUi();
+        renderVitaGrid(); renderCustomItemsSection(); renderLoosePreviews(); renderFuelSection(); renderAllItemsCatalog(); renderBill(); renderTodayAndHistory();
+      }
+
+      // Events
+      document.getElementById("priceEditModeBtn").onclick = () => {
+        state.priceEditMode = !state.priceEditMode;
+        renderAll();
+        showToast(state.priceEditMode ? "POS මත click කර මිල වෙනස් කරන්න" : "සාමාන්‍ය Billing mode");
+      };
+      document.getElementById("savePriceEditBtn").onclick = savePriceEditModal;
+      document.getElementById("cancelPriceEditBtn").onclick = document.getElementById("closePriceEditBtn").onclick = () => { state.editingPriceTarget = null; document.getElementById("priceEditModal").classList.remove("open"); };
+
+      document.getElementById("themeSwitchBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; localStorage.setItem(k("theme"), state.theme); renderAll(); SheetSync.schedulePush(); };
+      document.getElementById("mainTabBar").onclick = e => { const b = e.target.closest("[data-tab]"); if (!b) return; document.querySelectorAll(".tab-btn").forEach(x => x.classList.toggle("active", x === b)); document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + b.dataset.tab)); };
+      document.getElementById("addCustomItemBtn").onclick = () => {
+        const name = document.getElementById("newItemNameInput").value.trim(), price = Number(document.getElementById("newItemPriceInput").value), category = normCat(document.getElementById("newItemCategorySelect").value);
+        if (!name || !(price >= 0)) return showToast("නම සහ මිල දාන්න");
+        if (state.editingCustomIndex !== null && state.customItems[state.editingCustomIndex]) { Object.assign(state.customItems[state.editingCustomIndex], { name, price, category }); state.editingCustomIndex = null; setText("addCustomItemBtn", "+ එකතු කරන්න"); document.getElementById("cancelEditCustomItemBtn").style.display = "none"; }
+        else state.customItems.push({ id: "c_" + Date.now(), name, price, category });
+        writeJson(k("customItems"), state.customItems); setVal("newItemNameInput", ""); setVal("newItemPriceInput", "");
+        renderCustomItemsSection(); renderAllItemsCatalog(); SheetSync.schedulePush(); showToast(`"${name}" → ${category} වලට එකතු වුණා`);
+      };
+      document.getElementById("cancelEditCustomItemBtn").onclick = () => { state.editingCustomIndex = null; setText("addCustomItemBtn", "+ එකතු කරන්න"); document.getElementById("cancelEditCustomItemBtn").style.display = "none"; };
+
+      document.addEventListener("click", e => {
+        const saveInline = e.target.closest("[data-save-inline]");
+        if (saveInline) {
+          const kind = saveInline.dataset.saveInline;
+          if (kind === "bulath") state.prices.bulath = Math.max(0, Number(document.getElementById("inlinePriceBulath").value) || 0);
+          if (kind === "puwak") state.prices.puwak = Math.max(0, Number(document.getElementById("inlinePricePuwak").value) || 0);
+          if (kind === "dunkola") { state.prices.dunkola = Math.max(0, Number(document.getElementById("inlinePriceDunkola").value) || 0); state.prices.dunkola250Price = Math.max(0, Number(document.getElementById("inlinePriceDunkola250").value) || 0); }
+          if (kind === "hunu") state.prices.hunu = Math.max(0, Number(document.getElementById("inlinePriceHunu").value) || 0);
+          if (kind === "petrol92") { state.prices.petrol92 = Math.max(0, Number(document.getElementById("inlinePricePetrol92").value) || 0); state.prices.twoT = Math.max(0, Number(document.getElementById("inlinePriceTwoT").value) || 0); }
+          if (kind === "diesel") state.prices.diesel = Math.max(0, Number(document.getElementById("inlinePriceDiesel").value) || 0);
+          if (kind === "kerosene") state.prices.kerosene = Math.max(0, Number(document.getElementById("inlinePriceKerosene").value) || 0);
+          writeJson(k("prices"), state.prices); renderLoosePreviews(); renderFuelSection(); SheetSync.schedulePush(); showToast("මිල Save වුණා"); return;
+        }
+
+        const add = e.target.closest("[data-add-item]");
+        if (add) {
+          if (state.priceEditMode && add.dataset.editKind) {
+            openPriceEditModal({ kind: add.dataset.editKind, id: add.dataset.editId, name: add.dataset.editName, label: add.dataset.editName, price: Number(add.dataset.editPrice) || 0 });
+            return;
+          }
+          const [id, name, cat, p] = add.dataset.addItem.split("|");
+          appendLineItem(id, name, cat, Number(p), 1);
+          if (id.startsWith("p92_") && state.petrol92TwoTActive) { state.petrol92TwoTActive = false; renderFuelSection(); }
+          return;
+        }
+
+        const preset = e.target.closest("[data-preset-loose]");
+        if (preset) { const kind = preset.dataset.presetLoose, q = Number(preset.dataset.presetQty); if (kind === "bulath") { setVal("bulathQtyInput", q); setVal("bulathAmountInput", q * state.prices.bulath); setExactLoose("loose_bulath", "බුලත්", state.prices.bulath, q); } else { setVal("puwakQtyInput", q); setVal("puwakAmountInput", q * state.prices.puwak); setExactLoose("loose_puwak", "පුවක්", state.prices.puwak, q); } renderLoosePreviews(); return; }
+        const editC = e.target.closest("[data-edit-custom]"); if (editC) { const i = Number(editC.dataset.editCustom), it = state.customItems[i]; if (!it) return; state.editingCustomIndex = i; setVal("newItemNameInput", it.name); setVal("newItemPriceInput", it.price); setVal("newItemCategorySelect", normCat(it.category)); setText("addCustomItemBtn", "Save"); document.getElementById("cancelEditCustomItemBtn").style.display = "inline-block"; return; }
+        const delC = e.target.closest("[data-del-custom]"); if (delC) { state.customItems.splice(Number(delC.dataset.delCustom), 1); writeJson(k("customItems"), state.customItems); renderCustomItemsSection(); renderAllItemsCatalog(); SheetSync.schedulePush(); return; }
+        const catAdd = e.target.closest("[data-cat-add]"); if (catAdd) { const it = getFilteredCatalog()[Number(catAdd.dataset.catAdd)]; if (it) appendLineItem(it.id, it.rawName || it.name, it.category, it.price, 1); return; }
+        const catDel = e.target.closest("[data-cat-del]"); if (catDel) { const it = getFilteredCatalog()[Number(catDel.dataset.catDel)]; if (it) { if (it.id.startsWith("c_")) state.customItems = state.customItems.filter(x => x.id !== it.id); else state.hiddenItemIds.push(it.id); writeJson(k("customItems"), state.customItems); writeJson(k("hiddenItemIds"), state.hiddenItemIds); renderAll(); SheetSync.schedulePush(); } return; }
+        const dec = e.target.closest("[data-dec]"); if (dec) { const it = state.bill[Number(dec.dataset.dec)]; if (it) { it.qty = Number((it.qty - 1).toFixed(3)); if (it.qty <= 0) state.bill.splice(Number(dec.dataset.dec), 1); else it.subtotal = Number((it.qty * it.unitPrice).toFixed(2)); writeJson(k("bill"), state.bill); renderBill(); } return; }
+        const inc = e.target.closest("[data-inc]"); if (inc) { const it = state.bill[Number(inc.dataset.inc)]; if (it) { it.qty = Number((it.qty + 1).toFixed(3)); it.subtotal = Number((it.qty * it.unitPrice).toFixed(2)); writeJson(k("bill"), state.bill); renderBill(); } return; }
+        const del = e.target.closest("[data-del]"); if (del) { state.bill.splice(Number(del.dataset.del), 1); writeJson(k("bill"), state.bill); renderBill(); return; }
+        const rec = e.target.closest("[data-receipt]"); if (rec) { const b = state.bills[Number(rec.dataset.receipt)]; if (b) { document.getElementById("receiptContentBox").innerHTML = `<div class="receipt-head"><div class="receipt-shop">${esc(state.shopSettings.shopName)}</div><div>${billCode(b.billNo)} · ${esc(b.timeText || "")}</div></div>` + (b.items || []).map(x => `<div class="receipt-line"><span>${esc(x.name)} ×${x.qty}</span><strong>${rs(x.subtotal)}</strong></div>`).join("") + `<div class="receipt-line receipt-total"><span>එකතුව</span><span>${rs(b.total)}</span></div>`; document.getElementById("receiptModal").classList.add("open"); } return; }
+        const partial = e.target.closest("[data-partial]"); if (partial) { state.partialPayBillIndex = Number(partial.dataset.partial); const b = state.bills[state.partialPayBillIndex]; setText("partialPayInfoText", `${billCode(b.billNo)} · ඉතිරි: ${rs(getCreditDue(b))}`); document.getElementById("partialPayModal").classList.add("open"); return; }
+        const voidB = e.target.closest("[data-void]"); if (voidB) { const b = state.bills[Number(voidB.dataset.void)]; if (b) { b.voided = true; b.remainingCredit = 0; writeJson(k("bills"), state.bills); renderTodayAndHistory(); SheetSync.schedulePush(); } return; }
+        const delH = e.target.closest("[data-del-hist]"); if (delH) { state.bills.splice(Number(delH.dataset.delHist), 1); writeJson(k("bills"), state.bills); renderTodayAndHistory(); SheetSync.schedulePush(); return; }
+        const jump = e.target.closest("[data-jump-tab]"); if (jump) document.querySelector(`.tab-btn[data-tab="${jump.dataset.jumpTab}"]`)?.click();
+      });
+
+      document.getElementById("bulathAmountInput").oninput = e => { const a = Number(e.target.value) || 0, q = a > 0 ? Number((a / state.prices.bulath).toFixed(2)) : 0; setVal("bulathQtyInput", q || ""); setExactLoose("loose_bulath", "බුලත්", state.prices.bulath, q, a); renderLoosePreviews(); };
+      document.getElementById("bulathQtyInput").oninput = e => { const q = Number(e.target.value) || 0, a = Number((q * state.prices.bulath).toFixed(2)); setVal("bulathAmountInput", a || ""); setExactLoose("loose_bulath", "බුලත්", state.prices.bulath, q, a); renderLoosePreviews(); };
+      document.getElementById("puwakAmountInput").oninput = e => { const a = Number(e.target.value) || 0, q = a > 0 ? Number((a / state.prices.puwak).toFixed(2)) : 0; setVal("puwakQtyInput", q || ""); setExactLoose("loose_puwak", "පුවක්", state.prices.puwak, q, a); renderLoosePreviews(); };
+      document.getElementById("puwakQtyInput").oninput = e => { const q = Number(e.target.value) || 0, a = Number((q * state.prices.puwak).toFixed(2)); setVal("puwakAmountInput", a || ""); setExactLoose("loose_puwak", "පුවක්", state.prices.puwak, q, a); renderLoosePreviews(); };
+
+      document.getElementById("petrol92TwoTBtn").onclick = () => { state.petrol92TwoTActive = !state.petrol92TwoTActive; renderFuelSection(); };
+      document.getElementById("cashGivenInput").oninput = updateCashBalance;
+      document.getElementById("modeCashBtn").onclick = () => { state.paymentMode = "cash"; document.getElementById("modeCashBtn").classList.add("active-cash"); document.getElementById("modeCreditBtn").classList.remove("active-credit"); document.getElementById("creditDetailsBox").classList.remove("show"); document.getElementById("cashChangePanel").classList.remove("hidden"); };
+      document.getElementById("modeCreditBtn").onclick = () => { state.paymentMode = "credit"; document.getElementById("modeCreditBtn").classList.add("active-credit"); document.getElementById("modeCashBtn").classList.remove("active-cash"); document.getElementById("creditDetailsBox").classList.add("show"); document.getElementById("cashChangePanel").classList.add("hidden"); };
+
+      document.getElementById("completeBillBtn").onclick = () => {
+        if (!state.bill.length) return showToast("බිල හිස්");
+        const cust = document.getElementById("creditCustomerInput").value.trim();
+        if (state.paymentMode === "credit" && !cust) return showToast("ණය නම දාන්න");
+        const now = new Date(), total = getBillTotal(), isCredit = state.paymentMode === "credit";
+        state.bills.unshift({ id: "BILL_" + now.getTime(), billNo: state.nextBillNo++, dateKey: todayKey(), dateText: now.toLocaleDateString("si-LK"), timeText: now.toLocaleTimeString("si-LK", { hour12: true }), items: state.bill.map(x => Object.assign({}, x)), total, paymentMode: state.paymentMode, customerName: cust, customerPhone: document.getElementById("creditPhoneInput").value.trim(), paidAmount: isCredit ? 0 : total, remainingCredit: isCredit ? total : 0, settled: !isCredit });
+        state.bill = [];
+        ["bulathAmountInput", "bulathQtyInput", "puwakAmountInput", "puwakQtyInput", "dunkolaQtyInput", "hunuQtyInput", "cashGivenInput", "creditCustomerInput", "creditPhoneInput"].forEach(id => setVal(id, ""));
+        writeJson(k("bill"), state.bill); writeJson(k("bills"), state.bills); writeJson(k("nextBillNo"), state.nextBillNo);
+        renderAll(); SheetSync.schedulePush(); showToast("බිල සේව් වුණා");
+      };
+
+      document.getElementById("confirmPartialPayBtn").onclick = () => { const b = state.bills[state.partialPayBillIndex]; if (!b) return; const amt = Number(document.getElementById("partialPayAmountInput").value) || 0, due = getCreditDue(b); if (amt <= 0 || amt > due) return showToast("වලංගු මුදලක් දාන්න"); b.paidAmount = (b.paidAmount || 0) + amt; b.remainingCredit = Number((due - amt).toFixed(2)); b.settled = b.remainingCredit <= 0; writeJson(k("bills"), state.bills); document.getElementById("partialPayModal").classList.remove("open"); renderTodayAndHistory(); SheetSync.schedulePush(); };
+      document.getElementById("closeReceiptModalBtn").onclick = document.getElementById("closeReceiptModalBtn2").onclick = () => document.getElementById("receiptModal").classList.remove("open");
+      document.getElementById("closePartialModalBtn").onclick = document.getElementById("closePartialModalBtn2").onclick = () => document.getElementById("partialPayModal").classList.remove("open");
+      document.getElementById("printReceiptNowBtn").onclick = () => window.print();
+      document.getElementById("clearBillBtn").onclick = document.getElementById("clearBillFromItemsTabBtn").onclick = () => { state.bill = []; writeJson(k("bill"), []); renderBill(); };
+      document.getElementById("clearHistoryBtn").onclick = () => { state.bills = []; writeJson(k("bills"), []); renderTodayAndHistory(); SheetSync.flush(true); };
+      document.getElementById("saveShopSettingsBtn").onclick = () => { state.shopSettings = normShop({ shopName: document.getElementById("shopNameInput").value, shopSubtitle: document.getElementById("shopSubtitleInput").value, showAllItemPrices: document.getElementById("toggleShowAllItemPrices").checked, showCustomPrice: document.getElementById("toggleSecCustomPriceSettings").checked, sections: { vita: document.getElementById("toggleSecVita").checked, custom: document.getElementById("toggleSecCustom").checked, loose: document.getElementById("toggleSecLoose").checked, fuel: document.getElementById("toggleSecFuel").checked } }); writeJson(k("shopSettings"), state.shopSettings); renderAll(); SheetSync.schedulePush(); showToast("Save වුණා"); };
+      document.getElementById("saveCloudConfigBtn").onclick = () => { SheetSync.saveCfg({ shopId: document.getElementById("cloudShopIdInput").value.trim() || "bulath_kade_01", url: document.getElementById("appsScriptUrlInput").value.trim(), lastSyncedAt: "" }); SheetSync.updateBadge(); SheetSync.flush(true); showToast("Sheet Save වුණා"); };
+      document.getElementById("syncNowBtn").onclick = () => SheetSync.flush(true);
+      document.getElementById("pullCloudNowBtn").onclick = () => SheetSync.pull(true);
+      document.getElementById("exportJsonBtn").onclick = document.getElementById("bannerExportBtn").onclick = () => { const blob = new Blob([JSON.stringify({ version: APP_VERSION, state }, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `bulath-pos-${todayKey()}.json`; a.click(); state.lastBackupDate = todayKey(); writeJson(k("lastBackupDate"), state.lastBackupDate); renderTodayAndHistory(); };
+
+      const cfg = SheetSync.getCfg();
+      setVal("cloudShopIdInput", cfg.shopId); setVal("appsScriptUrlInput", cfg.url);
+      setInterval(() => setText("liveClock", new Date().toLocaleTimeString("si-LK", { hour12: true })), 1000);
+      renderAll();
+      SheetSync.updateBadge();
+      if (cfg.url) SheetSync.flush(false);
+    })();
+  </script>
+</body>
+</html>
